@@ -36,4 +36,327 @@ h2{font-size:15px;font-weight:700;margin:0;color:var(--ink)}
 .notice{background:var(--shu-soft);color:#6b221a;font-size:13px;padding:10px 12px;border-radius:6px;margin-bottom:12px}
 .notice[hidden]{display:none}
 
-.search{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;align-items:​​​​​​​​​​​​​​​​
+.search{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;align-items:center}
+.search input{
+  flex:1;min-width:0;border:0;background:transparent;outline:0;
+  font-family:var(--mincho);font-size:28px;font-weight:700;color:var(--ink);padding:4px 2px;letter-spacing:.06em;
+}
+.search input::placeholder{color:#a3aab4;font-weight:400}
+.search:focus-within{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai-soft)}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:8px;font-size:13px;padding:8px 10px;min-height:40px;font-family:inherit}
+.ghost:active{background:var(--ai-soft)}
+
+.group{margin-top:20px}
+.group h2{padding:0 2px 6px}
+.links{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.links a{
+  display:block;padding:11px 14px;min-height:52px;text-decoration:none;color:var(--ink);
+  border-top:1px solid var(--line);
+}
+.links a:first-child{border-top:0}
+.links a:active{background:var(--ai-soft)}
+.links .name{display:block;font-weight:600;color:var(--ai)}
+.links .note{display:block;font-size:12.5px;color:var(--sub);margin-top:1px}
+.links.off a{pointer-events:none;opacity:.45}
+.hint{font-size:13px;color:var(--sub);margin:6px 2px 0}
+
+.memo{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.memo-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.saved-tag{font-size:12px;color:var(--matsu);background:var(--matsu-soft);padding:2px 8px;border-radius:99px}
+.saved-tag[hidden]{display:none}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{
+  flex:1;border:1px solid var(--line);background:var(--surface);color:var(--sub);
+  border-radius:8px;padding:9px 4px;font-size:14px;min-height:44px;font-family:inherit;
+}
+.seg button[aria-pressed="true"].s-ok{background:var(--matsu-soft);border-color:var(--matsu);color:var(--matsu);font-weight:700}
+.seg button[aria-pressed="true"].s-ng{background:var(--shu-soft);border-color:var(--shu);color:var(--shu);font-weight:700}
+.seg button[aria-pressed="true"].s-unk{background:var(--ai-soft);border-color:var(--ai);color:var(--ai);font-weight:700}
+label{display:block;font-size:13px;color:var(--sub);margin:0 0 4px}
+.field{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font-size:16px;font-family:inherit;color:var(--ink);margin-bottom:12px}
+.field:focus{outline:0;border-color:var(--ai);box-shadow:0 0 0 2px var(--ai-soft)}
+textarea.field{min-height:84px;resize:vertical;line-height:1.55}
+.primary{
+  width:100%;border:0;background:var(--ai);color:#fff;font-size:16px;font-weight:700;
+  border-radius:8px;min-height:48px;font-family:inherit;
+}
+.primary:active{filter:brightness(.88)}
+.primary:disabled{background:#a9b3c3}
+.toast{font-size:13px;color:var(--matsu);text-align:center;min-height:20px;margin-top:8px}
+
+.list-head{display:flex;justify-content:space-between;align-items:baseline;margin:28px 2px 8px}
+.count{font-size:13px;color:var(--sub)}
+.filters{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--sub);min-height:36px;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.entries{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.entries li{display:flex;border-top:1px solid var(--line)}
+.entries li:first-child{border-top:0}
+.entry{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:12px 14px;font-family:inherit;color:inherit}
+.entry:active{background:var(--ai-soft)}
+.entry .w{font-family:var(--mincho);font-weight:700;font-size:20px;letter-spacing:.06em}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:3px;font-family:var(--gothic);font-weight:600;letter-spacing:0}
+.badge.ok{background:var(--matsu-soft);color:var(--matsu)}
+.badge.ng{background:var(--shu-soft);color:var(--shu)}
+.badge.unk{background:var(--ai-soft);color:var(--ai)}
+.entry .alt{display:block;font-size:14px;margin-top:2px}
+.entry .alt b{font-family:var(--mincho)}
+.entry .m{display:block;font-size:13px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del{border:0;background:transparent;color:#8b929d;width:52px;font-size:13px;font-family:inherit;border-left:1px solid var(--line)}
+.del:active{background:var(--shu-soft);color:var(--shu)}
+.empty{padding:22px 16px;color:var(--sub);font-size:14px;text-align:center}
+
+details{margin-top:26px}
+summary{font-size:14px;color:var(--sub);padding:8px 2px;min-height:44px;display:flex;align-items:center}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.row .ghost{flex:1}
+:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.toast{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<main>
+  <h1>語しらべ</h1>
+
+  <div class="notice" id="noStore" hidden>この環境ではメモを保存できません(ブラウザの保存機能が使えない状態です)。通常のブラウザで開くか、ホーム画面に追加して使ってください。</div>
+
+  <div class="search">
+    <input id="word" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="調べたい語" aria-label="調べたい語">
+    <button class="ghost" id="copyWord" type="button">語をコピー</button>
+  </div>
+
+  <div id="groups"></div>
+
+  <section class="memo" aria-labelledby="memoTitle">
+    <div class="memo-head">
+      <h2 id="memoTitle">この語のメモ</h2>
+      <span class="saved-tag" id="savedTag" hidden>保存済み</span>
+    </div>
+    <div class="seg" role="group" aria-label="判定">
+      <button type="button" class="s-ok" data-s="ok" aria-pressed="false">使える</button>
+      <button type="button" class="s-ng" data-s="ng" aria-pressed="false">明治語(NG)</button>
+      <button type="button" class="s-unk" data-s="unk" aria-pressed="true">未判定</button>
+    </div>
+    <label for="alt">採用する言い換え</label>
+    <input class="field" id="alt" type="text" autocomplete="off" placeholder="例:戦国風の言い方">
+    <label for="note">メモ(初出・出典・用例など)</label>
+    <textarea class="field" id="note" placeholder="例:明治期に翻訳語として定着。『○○』では未確認。"></textarea>
+    <button class="primary" id="save" type="button" disabled>メモを保存</button>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <div class="list-head">
+    <h2>調べた語</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="絞り込み">
+    <button type="button" data-f="all" aria-pressed="true">すべて</button>
+    <button type="button" data-f="ok" aria-pressed="false">使える</button>
+    <button type="button" data-f="ng" aria-pressed="false">明治語</button>
+    <button type="button" data-f="unk" aria-pressed="false">未判定</button>
+  </div>
+  <ul class="entries" id="entries"></ul>
+
+  <details>
+    <summary>バックアップ(書き出し・読み込み)</summary>
+    <div class="row">
+      <button class="ghost" id="exportBtn" type="button">書き出す</button>
+      <button class="ghost" id="importBtn" type="button">読み込む</button>
+    </div>
+    <textarea class="field" id="io" placeholder="書き出すとここに表示されます。読み込むときはここに貼り付けてください。"></textarea>
+  </details>
+</main>
+
+<script>
+(function(){
+  var $ = function(s){return document.querySelector(s)};
+  var KEY = 'gosirabe:v1';
+  var STATUS = {ok:'使える', ng:'明治語', unk:'未判定'};
+
+  var store = null;
+  try { localStorage.setItem('_t','1'); localStorage.removeItem('_t'); store = localStorage; } catch(e){ store = null; }
+  if(!store) $('#noStore').hidden = false;
+
+  var notes = [];
+  try { var raw = store && store.getItem(KEY); if(raw) notes = JSON.parse(raw) || []; } catch(e){ notes = []; }
+  function persist(){ try { store && store.setItem(KEY, JSON.stringify(notes)); } catch(e){} }
+
+  var enc = encodeURIComponent;
+  var g = function(q){ return 'https://www.google.com/search?q=' + enc(q); };
+  var GROUPS = [
+    {title:'初出を調べる', items:[
+      {name:'「○○ 初出」で検索', note:'Google', url:function(w){return g(w+' 初出');}},
+      {name:'コトバンク', note:'日本国語大辞典などを一括表示。初出例が載ることが多い', url:function(w){return 'https://kotobank.jp/word/'+enc(w);}},
+      {name:'語源由来辞典', note:'語の成り立ちと時代', url:function(w){return 'https://gogen-allguide.com/?s='+enc(w);}}
+    ]},
+    {title:'用例を確認する', items:[
+      {name:'江戸以前の書籍(Google ブックス)', note:'1867年までに出版された本に絞って検索', url:function(w){return 'https://www.google.com/search?tbm=bks&q='+enc('"'+w+'"')+'&tbs='+enc('cdr:1,cd_max:12/31/1867');}},
+      {name:'青空文庫', note:'近代作品の用例。「新しすぎないか」の確認に', url:function(w){return g('site:aozora.gr.jp "'+w+'"');}},
+      {name:'日本語歴史コーパス(中納言)', note:'利用登録が必要。語をコピーして貼り付けて検索', url:function(){return 'https://chunagon.ninjal.ac.jp/';}}
+    ]},
+    {title:'言い換えを探す', items:[
+      {name:'「○○ 言い換え」で検索', note:'Google', url:function(w){return g(w+' 言い換え');}},
+      {name:'Weblio 類語辞典', note:'同じ意味の別の言い方', url:function(w){return 'https://thesaurus.weblio.jp/content/'+enc(w);}},
+      {name:'Weblio 古語辞典', note:'古い言い方を探す', url:function(w){return 'https://kobun.weblio.jp/content/'+enc(w);}}
+    ]}
+  ];
+
+  var groupsEl = $('#groups');
+  var anchors = [];
+  GROUPS.forEach(function(gr){
+    var sec = document.createElement('section'); sec.className = 'group';
+    var h = document.createElement('h2'); h.textContent = gr.title; sec.appendChild(h);
+    var box = document.createElement('div'); box.className = 'links off';
+    gr.items.forEach(function(it){
+      var a = document.createElement('a');
+      a.target = '_blank'; a.rel = 'noopener noreferrer'; a.href = '#';
+      var n = document.createElement('span'); n.className = 'name'; n.textContent = it.name;
+      var d = document.createElement('span'); d.className = 'note'; d.textContent = it.note;
+      a.appendChild(n); a.appendChild(d);
+      box.appendChild(a);
+      anchors.push({a:a, url:it.url, box:box});
+    });
+    sec.appendChild(box);
+    groupsEl.appendChild(sec);
+  });
+
+  var wordEl = $('#word'), altEl = $('#alt'), noteEl = $('#note'), saveBtn = $('#save');
+  var status = 'unk';
+  var filter = 'all';
+
+  function currentWord(){ return wordEl.value.trim(); }
+  function find(w){ for(var i=0;i<notes.length;i++){ if(notes[i].word===w) return notes[i]; } return null; }
+
+  function setStatus(s){
+    status = s;
+    document.querySelectorAll('.seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false');
+    });
+  }
+
+  function refreshLinks(){
+    var w = currentWord();
+    anchors.forEach(function(o){
+      if(w){ o.a.href = o.url(w); o.box.classList.remove('off'); }
+      else { o.a.href = '#'; o.box.classList.add('off'); }
+    });
+  }
+
+  function loadForm(){
+    var w = currentWord();
+    var e = w ? find(w) : null;
+    if(e){ setStatus(e.status); altEl.value = e.alt || ''; noteEl.value = e.note || ''; }
+    else { setStatus('unk'); altEl.value = ''; noteEl.value = ''; }
+    $('#savedTag').hidden = !e;
+    saveBtn.disabled = !w;
+  }
+
+  function onWordChange(){ refreshLinks(); loadForm(); }
+
+  function renderList(){
+    var ul = $('#entries'); ul.innerHTML = '';
+    var rows = notes.slice().sort(function(a,b){return b.updated - a.updated;})
+      .filter(function(n){ return filter === 'all' || n.status === filter; });
+    $('#count').textContent = notes.length + '語';
+    if(!rows.length){
+      var li = document.createElement('li');
+      var d = document.createElement('div'); d.className = 'empty';
+      d.textContent = notes.length ? 'この絞り込みに当てはまる語はありません。' : '語を調べてメモを保存すると、ここに溜まっていきます。';
+      li.appendChild(d); ul.appendChild(li); return;
+    }
+    rows.forEach(function(n){
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'entry';
+      var w = document.createElement('span'); w.className = 'w'; w.textContent = n.word;
+      var bd = document.createElement('span'); bd.className = 'badge ' + n.status; bd.textContent = STATUS[n.status];
+      w.appendChild(bd); b.appendChild(w);
+      if(n.alt){
+        var al = document.createElement('span'); al.className = 'alt';
+        al.appendChild(document.createTextNode('→ '));
+        var bb = document.createElement('b'); bb.textContent = n.alt; al.appendChild(bb);
+        b.appendChild(al);
+      }
+      if(n.note){ var m = document.createElement('span'); m.className = 'm'; m.textContent = n.note.replace(/\s+/g,' '); b.appendChild(m); }
+      b.addEventListener('click', function(){
+        wordEl.value = n.word; onWordChange();
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '削除';
+      del.setAttribute('aria-label', n.word + ' を削除');
+      del.addEventListener('click', function(){
+        if(!confirm('「' + n.word + '」のメモを削除しますか?')) return;
+        notes = notes.filter(function(x){return x.word !== n.word;});
+        persist(); renderList(); loadForm();
+      });
+      li.appendChild(b); li.appendChild(del); ul.appendChild(li);
+    });
+  }
+
+  wordEl.addEventListener('input', onWordChange);
+
+  $('#copyWord').addEventListener('click', function(){
+    var w = currentWord(); if(!w) return;
+    var done = function(){ toast('「' + w + '」をコピーしました'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(w).then(done, function(){ wordEl.select(); }); }
+    else { wordEl.select(); try{ document.execCommand('copy'); done(); }catch(e){} }
+  });
+
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){ setStatus(b.dataset.s); });
+  });
+
+  saveBtn.addEventListener('click', function(){
+    var w = currentWord(); if(!w) return;
+    var e = find(w);
+    var data = {word:w, status:status, alt:altEl.value.trim(), note:noteEl.value.trim(), updated:Date.now()};
+    if(e){ Object.assign(e, data); } else { notes.push(data); }
+    persist(); renderList(); $('#savedTag').hidden = false;
+    toast('保存しました');
+  });
+
+  var toastTimer;
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.textContent = ''; }, 2200);
+  }
+
+  $('#filters').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll('#filters button').forEach(function(x){
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    renderList();
+  });
+
+  $('#exportBtn').addEventListener('click', function(){
+    var text = JSON.stringify(notes);
+    $('#io').value = text;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('コピーしました。メモアプリなどに貼って保管できます'); }, function(){});
+    }
+  });
+
+  $('#importBtn').addEventListener('click', function(){
+    var text = $('#io').value.trim(); if(!text) return;
+    try{
+      var arr = JSON.parse(text);
+      if(!Array.isArray(arr)) throw new Error('形式が違います');
+      var added = 0;
+      arr.forEach(function(n){
+        if(!n || typeof n.word !== 'string' || !n.word) return;
+        var item = {word:n.word, status:STATUS[n.status] ? n.status : 'unk', alt:String(n.alt||''), note:String(n.note||''), updated:Number(n.updated)||Date.now()};
+        var e = find(item.word);
+        if(e){ if(item.updated > e.updated){ Object.assign(e, item); added++; } }
+        else { notes.push(item); added++; }
+      });
+      persist(); renderList(); loadForm();
+      toast(added + '件を読み込みました');
+    }catch(err){ toast('読み込めませんでした。書き出したテキストをそのまま貼ってください'); }
+  });
+
+  refreshLinks(); loadForm(); renderList();
+})();
+</script>
+</body>
+</html>
